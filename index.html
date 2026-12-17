@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Rimba Terakhir</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#101820;font-family:system-ui,Roboto,sans-serif;color:#fff;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hide{display:none!important}
+.scr{position:fixed;inset:0;display:flex;z-index:20}
+#menu{align-items:center;padding:0 4%;background:linear-gradient(90deg,rgba(8,16,24,.9) 0,rgba(8,16,24,.6) 52%,transparent 85%)}
+.panel{width:50%;max-width:430px}
+.center{align-items:center;justify-content:center;background:rgba(5,10,16,.8)}
+.box{background:#16222e;border:2px solid #ff8a1c;border-radius:14px;padding:16px 20px;max-width:90%;max-height:92%;overflow:auto;text-align:center;min-width:300px}
+h1{margin:0;font-size:clamp(22px,7vh,40px);letter-spacing:2px;color:#ffcf4a;text-shadow:0 3px 0 #7a4a00}
+h2{margin:0 0 8px;color:#ffcf4a}
+.sub{opacity:.8;font-size:12px;margin-bottom:8px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:#ff8a1c;color:#fff;font-weight:800;border:0;margin:5px 5px 0 0;font-size:14px}
+.btn.g{background:#34495e}
+.btn.big{font-size:18px;padding:12px 30px}
+.chbox{display:flex;align-items:center;gap:8px;margin:8px 0}
+.chbox .btn{margin:0;padding:8px 14px}
+#chn{font-weight:800;font-size:18px;color:#ffcf4a}
+#chd{font-size:12px;opacity:.85}
+#stats{font-size:11px;opacity:.75;margin-top:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:14px}
+.how{font-size:13px;text-align:left;line-height:1.5}
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none}
+#mini{position:absolute;left:max(8px,env(safe-area-inset-left));top:8px;width:96px;height:96px;border-radius:50%;border:2px solid #fff8;background:#0008}
+#top{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:10px;font-weight:800;font-size:14px;text-shadow:0 1px 3px #000}
+#top span{background:#0007;padding:3px 10px;border-radius:12px}
+#team{position:absolute;left:10px;top:108px;font-size:11px;line-height:1.35;text-shadow:0 1px 2px #000;color:#7dff9a}
+#bGren{right:256px;bottom:30px;width:50px;height:50px;background:rgba(60,120,40,.55)}
+#tZone{position:absolute;top:38px;left:50%;transform:translateX(-50%);font-size:12px;background:#0007;padding:2px 10px;border-radius:10px;text-shadow:0 1px 2px #000;white-space:nowrap}
+#feed{position:absolute;top:44px;right:70px;text-align:right;font-size:12px;text-shadow:0 1px 2px #000}
+#feed div{background:#0007;margin-bottom:2px;padding:2px 8px;border-radius:8px}
+#msg{position:absolute;top:30%;left:50%;transform:translateX(-50%);font-size:18px;font-weight:800;text-shadow:0 2px 4px #000;text-align:center;opacity:0;transition:opacity .3s;white-space:nowrap}
+#hint{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);font-size:16px;font-weight:800;background:#000a;padding:6px 14px;border-radius:12px;white-space:nowrap}
+#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #fff;border-radius:50%;opacity:.8}
+#cross:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;background:#f44;border-radius:50%}
+#hitm{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;opacity:0;transition:opacity .15s;color:#fff;font-size:30px;line-height:30px;text-align:center;font-weight:900}
+#dmgfx{position:absolute;inset:0;background:radial-gradient(transparent 45%,rgba(220,0,0,.75));opacity:0;transition:opacity .25s}
+#scope{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 28vh,#000 29vh)}
+#bars{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:210px}
+.bar{height:16px;background:#0009;border-radius:8px;margin-top:4px;position:relative;overflow:hidden;border:1px solid #fff5}
+.bar i{display:block;height:100%;background:#4ade5a;width:100%}
+.bar.ar i{background:#4db8ff;width:0}
+.bar b{position:absolute;inset:0;text-align:center;font-size:11px;line-height:16px}
+#wbox{position:absolute;bottom:10px;left:calc(50% + 120px);font-size:12px;background:#0009;padding:6px 10px;border-radius:10px;min-width:110px}
+#wn{font-weight:800;color:#ffcf4a}
+#wa{font-size:20px;font-weight:900}
+#slots span{display:inline-block;width:46px;height:5px;background:#fff4;margin-right:4px;border-radius:3px}
+#slots span.on{background:#ff8a1c}
+#joy{position:fixed;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:2px solid #fff7;background:#fff2}
+#knob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fffa}
+.b{position:fixed;pointer-events:auto;border-radius:50%;border:2px solid #fffb;background:rgba(20,30,40,.5);color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none}
+#bFire{right:24px;bottom:24px;width:88px;height:88px;background:rgba(255,100,20,.55);font-size:13px}
+#bJump{right:126px;bottom:92px;width:58px;height:58px}
+#bReload{right:128px;bottom:22px;width:54px;height:54px}
+#bScope{right:34px;bottom:126px;width:54px;height:54px}
+#bSwap{right:196px;bottom:30px;width:50px;height:50px}
+#bHeal{right:16px;top:76px;width:54px;height:54px;background:rgba(200,40,60,.5)}
+#bPick{left:50%;bottom:104px;transform:translateX(-50%);width:auto;height:auto;border-radius:14px;padding:8px 18px;font-size:14px;background:rgba(255,138,28,.85)}
+#bPause{right:12px;top:10px;width:40px;height:40px;font-size:16px}
+#bJump.plane{width:100px;height:100px;right:40px;bottom:130px;background:rgba(255,138,28,.75);font-size:15px}
+</style></head><body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hide">
+ <canvas id="mini" width="96" height="96"></canvas>
+ <div id="top"><span id="tAlive">Hidup 20</span><span id="tKill">Kill 0</span></div>
+ <div id="tZone"></div>
+ <div id="team"></div>
+ <div id="feed"></div>
+ <div id="msg"></div>
+ <div id="hint"></div>
+ <div id="cross"></div><div id="hitm">✕</div><div id="dmgfx"></div><div id="scope" class="hide"></div>
+ <div id="bars"><div class="bar"><i id="hpf"></i><b id="hpt">100</b></div><div class="bar ar"><i id="arf"></i><b id="art">Armor 0</b></div></div>
+ <div id="wbox"><div id="wn">-</div><div id="wa">0 / 0</div><div id="slots"><span id="s0"></span><span id="s1"></span></div></div>
+ <div id="joy" class="hide"><i id="knob"></i></div>
+ <div class="b" id="bFire" data-b="fire">TEMBAK</div>
+ <div class="b" id="bJump" data-b="jump">LONCAT</div>
+ <div class="b" id="bReload" data-b="reload">ISI<br>ULANG</div>
+ <div class="b" id="bScope" data-b="scope">BIDIK</div>
+ <div class="b" id="bSwap" data-b="swap">GANTI</div>
+ <div class="b" id="bGren" data-b="gren">GRANAT<br><span id="grn">0</span></div>
+ <div class="b" id="bHeal" data-b="heal">OBAT<br><span id="medn">0</span></div>
+ <div class="b" id="bPick" data-b="pick">AMBIL</div>
+ <div class="b" id="bPause" data-b="pause">II</div>
+</div>
+
+<div id="menu" class="scr">
+ <div class="panel">
+  <h1>RIMBA TERAKHIR</h1>
+  <div class="sub">Battle Royale 3D · 20 pemain · Pulau besar · Offline</div>
+  <div class="chbox"><button class="btn g" id="chPrev">◀</button><div><div id="chn">-</div><div id="chd">-</div></div><button class="btn g" id="chNext">▶</button></div>
+  <button class="btn big" id="bPlay">MAIN</button><br>
+  <button class="btn g" id="bMode">Mode: Solo</button><br><button class="btn g" id="bSet">Pengaturan</button><button class="btn g" id="bHow">Cara Main</button>
+  <div id="stats"></div>
+ </div>
+</div>
+
+<div id="settings" class="scr center hide"><div class="box">
+ <h2>Pengaturan</h2>
+ <div class="row"><span>Musik</span><button class="btn g" id="stMusic">-</button></div>
+ <div class="row"><span>Suara efek</span><button class="btn g" id="stSfx">-</button></div>
+ <div class="row"><span>Sensitivitas</span><input type="range" id="stSens" min="0.4" max="2" step="0.1"></div>
+ <div class="row"><span>Kualitas grafis</span><button class="btn g" id="stQ">-</button></div>
+ <button class="btn" id="stBack">Kembali</button>
+</div></div>
+
+<div id="how" class="scr center hide"><div class="box how">
+ <h2>Cara Main</h2>
+ <b>Tujuan:</b> jadi satu-satunya yang selamat dari 20 pemain.<br>
+ <b>Terjun:</b> di pesawat tekan LONCAT, tekan lagi untuk membuka parasut. Geser joystick untuk mengarahkan.<br>
+ <b>Gerak:</b> joystick kiri. <b>Bidik:</b> geser layar kanan. <b>Tembak:</b> tombol TEMBAK (boleh digeser sambil menahan).<br>
+ <b>Loot:</b> masuk rumah, ambil senjata (tombol AMBIL), peluru, obat, dan armor (otomatis).<br>
+ <b>Kendaraan:</b> dekati mobil/motor (titik biru di peta), tekan NAIK. Joystick = gas/rem + belok, TURUN untuk keluar. Menabrak musuh dengan kecepatan tinggi melukai mereka.<br>
+ <b>Granat:</b> tombol GRANAT, ledakan radius 7 m.<br>
+ <b>Mode:</b> Solo, Duo, atau Skuad (rekan bot mengikutimu, titik hijau di peta).<br>
+ <b>Zona merah</b> menyempit, tetap di dalam lingkaran putih di peta kecil.<br>
+ <button class="btn" id="howBack">Mengerti</button>
+</div></div>
+
+<div id="pause" class="scr center hide"><div class="box">
+ <h2>Jeda</h2>
+ <button class="btn" id="pResume">Lanjut</button><button class="btn g" id="pQuit">Menu Utama</button>
+</div></div>
+
+<div id="over" class="scr center hide"><div class="box">
+ <h2 id="ovT">-</h2>
+ <div id="ovS" style="margin:8px 0;line-height:1.6"></div>
+ <button class="btn" id="ovAgain">Main Lagi</button><button class="btn g" id="ovMenu">Menu Utama</button>
+</div></div>
+
+<script type="module" src="game.js"></script>
+</body></html>

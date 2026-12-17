@@ -1,0 +1,7 @@
+{
+  "appId": "com.albert.rimbaterakhir",
+  "appName": "Rimba Terakhir",
+  "webDir": "www",
+  "backgroundColor": "#101820",
+  "server": { "androidScheme": "https" }
+}

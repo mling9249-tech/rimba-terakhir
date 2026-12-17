@@ -1,0 +1,11 @@
+{
+  "name": "rimba-terakhir",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rimba Terakhir - Battle Royale 3D offline (game orisinal)",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
